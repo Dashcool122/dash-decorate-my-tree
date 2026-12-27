@@ -27,6 +27,7 @@ const undoBtn = document.getElementById("undo-gift");
 const LAST_GIFT_KEY = "decorate_tree_last_gift_id";
 const textureOptions = [...document.querySelectorAll(".gift-option")];
 const giftCountEl = document.getElementById("gift-count");
+const formStatusEl = document.getElementById("gift-form-status");
 
 const viewPopup = document.getElementById("view-gift-popup");
 const viewMessage = document.getElementById("view-gift-message");
@@ -38,6 +39,12 @@ let choosingSpot = false;
 let chosenX = 0;
 let chosenY = 0;
 let selectedTexture = textureOptions[0]?.getAttribute("src") || "gift1.png";
+
+function setformStatus(text){
+    if (!formStatusEl) return;
+    formStatusEl.textContent = text;
+    formStatusEl.hidden = !text;
+}
 
 function syncUndoButton(){
     if (!undoBtn) return;
@@ -91,12 +98,20 @@ boxElement.addEventListener("click", (event) => {
     updateBoxVisibility(false);
     nameInput.value = "";
     messageInput.value = "";
+    setformStatus("");
     popup.showModal();
 });
 
 saveGiftBtn.addEventListener("click", async () => {
     const name = nameInput.value.trim() || "Anonymous";
-    const message = messageInput.value.trim() || "Christmas Wish";
+    const message = messageInput.value.trim();
+
+    if (!message){
+        setformStatus("Write a short wish before placing your gift.");
+        messageInput.focus()
+        return;
+    }
+
     const payload = {
         texture: selectedTexture,
         x: chosenX,

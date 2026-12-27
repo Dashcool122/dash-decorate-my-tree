@@ -18,6 +18,18 @@
     }
 }
 
+@keyframes gift-wiggle{
+    0%, 100%{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    25%{
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+    75%{
+        transform: translate
+    }
+}
+
 body {
     background-color: #1E3A5F;
     font-family: 'Quicksand', sans-serif;
@@ -78,6 +90,11 @@ h1, h2 {
     z-index: 2;
 }
 
+.placed-gift:hover{
+    animation: gift-wiggle 0.45s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.85));
+}
+
 .texture-options {
     display: flex;
     gap: 12px;
@@ -120,6 +137,12 @@ h1, h2 {
     color: rgba(255, 255, 255, 0.8);
     margin-top: -10px;
     margin-bottom: 18px;
+}
+
+#gift-form-status{
+    font-size: 13px;
+    color: #ffd700;
+    margin: 4px 0 10px;
 }
 
 #giftpopup,
